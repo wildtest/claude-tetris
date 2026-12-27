@@ -60,7 +60,11 @@ jobs:
             e `invalid` si es spam o ajeno al proyecto.
 
             `diagnosis`: Markdown en español, conciso, para quien implementará la solución
-            (otro desarrollador o Claude), con estas secciones `###`:
+            (otro desarrollador o Claude). Se publica tal cual como comentario en GitHub:
+            usa solo Markdown que GitHub interprete correctamente (GitHub Flavored
+            Markdown), con saltos de línea reales, listas y bloques de código cerrados e
+            indicando el lenguaje, y sin envolver todo el texto en un bloque de código.
+            Incluye estas secciones `###`:
             - Resumen: el problema o petición en 1-2 frases.
             - Causa probable: en bugs, la causa en el código; en mejoras, el estado actual.
               Distingue lo confirmado en el código de lo que es hipótesis.
