@@ -50,7 +50,7 @@
             <li><kbd>↑</kbd> rotar</li>
             <li><kbd>↓</kbd> bajar</li>
             <li><kbd>Space</kbd> caída</li>
-            <li><kbd>P</kbd> pausa</li>
+            <li><kbd>P</kbd><kbd>Esc</kbd> pausa</li>
           </ul>
         </div>
       </aside>
@@ -60,6 +60,17 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <div id="pause-menu" class="hidden">
+          <button id="resume-btn">Reanudar</button>
+          <button id="controls-btn" aria-expanded="false" aria-controls="controls-list">Ver controles</button>
+          <ul id="controls-list" class="hidden">
+            <li><kbd>←</kbd><kbd>→</kbd> mover</li>
+            <li><kbd>↑</kbd><kbd>X</kbd> rotar</li>
+            <li><kbd>↓</kbd> bajar</li>
+            <li><kbd>Space</kbd> caída</li>
+            <li><kbd>P</kbd><kbd>Esc</kbd> pausa / reanudar</li>
+          </ul>
+        </div>
         <button id="restart-btn">Reiniciar</button>
       </div>
     </div>
