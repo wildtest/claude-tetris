@@ -15,7 +15,7 @@ python -m http.server 8000     # or: npx serve .
 
 ## Architecture
 
-All logic is in `game.js`, a classic script (not a module) using module-level mutable state, started by `init()` (also the restart handler).
+All logic is in `game.js`, a classic script (not a module) using module-level mutable state. Page load only shows `#start-screen` (`started = false`, keys ignored, `current` undefined); `init()` starts a game, called by the "Jugar" button and by restart.
 
 - `board` is a `ROWS × COLS` matrix: `0` empty, `1–8` piece type (`8` = hollow 3×3 "tuerca"). The same index keys `COLORS` and `PIECES`, and is the value stored in each shape's cells, so adding or reordering pieces means updating both.
 - Movement is validated by calling `collide(shape, x, y)` before mutating `current`. Gravity (`loop`), `softDrop` and `hardDrop` all end in `lockPiece` → `merge` → `clearLines` → `spawn`; `spawn` detects game over.

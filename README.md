@@ -120,8 +120,12 @@ Contiene toda la lógica del juego. A grandes rasgos:
 
 ### Flujo del juego
 
+Al cargar la página se muestra la **pantalla de inicio** (`#start-screen`). La partida no empieza hasta pulsar **Jugar**; mientras tanto no corre el bucle y se ignoran los controles y la pausa (el cambio de tema sí funciona). **Reiniciar** empieza una partida nueva directamente, sin volver a esta pantalla.
+
 ```
-init()
+carga de la página → pantalla de inicio
+        ↓ botón "Jugar"
+init()                              (también al pulsar "Reiniciar")
   ├─ createBoard()                  → matriz vacía
   ├─ next = randomPiece()
   ├─ spawn()                        → mueve next a current y genera nueva next
