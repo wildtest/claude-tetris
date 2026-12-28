@@ -88,6 +88,16 @@ Después abre `http://localhost:8000` en el navegador.
 
 ---
 
+## Records
+
+La tabla (`records.js`, que se carga antes de `game.js`) guarda en `localStorage` (clave `tetris-records`) las **5 mejores puntuaciones**, el **mejor combo** (piezas consecutivas que limpian al menos una línea) y el **máximo de líneas** en una partida.
+
+- Si la puntuación entra en el top 5, el overlay de Game Over la resalta y pide tu nombre (máximo 12 caracteres; vacío = "Anónimo").
+- Si reinicias sin pulsar "Guardar", se guarda con el nombre escrito hasta ese momento.
+- El botón "Resetear records" borra todo, previa confirmación.
+
+---
+
 ## Cómo funciona
 
 El juego se compone de tres archivos que cooperan:
