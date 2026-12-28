@@ -41,8 +41,11 @@ const overlay = document.getElementById('overlay');
 const overlayTitle = document.getElementById('overlay-title');
 const overlayScore = document.getElementById('overlay-score');
 const restartBtn = document.getElementById('restart-btn');
+const startScreen = document.getElementById('start-screen');
+const playBtn = document.getElementById('play-btn');
 
 let gridColor = '#22222e';
+let started = false; // false mientras se muestra la pantalla de inicio
 let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId;
 
 function createBoard() {
@@ -283,6 +286,7 @@ function init() {
 }
 
 document.addEventListener('keydown', e => {
+  if (!started) return; // sin partida: se ignoran controles y pausa
   if (e.code === 'KeyP') { togglePause(); return; }
   if (paused || gameOver) return;
   switch (e.code) {
@@ -331,4 +335,8 @@ let savedTheme = 'dark';
 try { savedTheme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch (e) {}
 applyTheme(savedTheme);
 
-init();
+playBtn.addEventListener('click', () => {
+  started = true;
+  startScreen.classList.add('hidden');
+  init();
+});
