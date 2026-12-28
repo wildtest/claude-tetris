@@ -44,6 +44,7 @@ const restartBtn = document.getElementById('restart-btn');
 
 let gridColor = '#22222e';
 let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId;
+let combo, bestCombo; // piezas seguidas que limpian líneas
 
 function createBoard() {
   return Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
@@ -106,6 +107,8 @@ function clearLines() {
       r++;
     }
   }
+  combo = cleared ? combo + 1 : 0;
+  bestCombo = Math.max(bestCombo, combo);
   if (cleared) {
     lines += cleared;
     score += (LINE_SCORES[cleared] || 0) * level;
@@ -231,6 +234,7 @@ function endGame() {
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
   overlay.classList.remove('hidden');
+  Records.gameOver(score, lines, bestCombo);
 }
 
 function togglePause() {
@@ -265,6 +269,9 @@ function loop(ts) {
 }
 
 function init() {
+  Records.close();
+  combo = 0;
+  bestCombo = 0;
   board = createBoard();
   score = 0;
   lines = 0;
