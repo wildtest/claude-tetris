@@ -41,6 +41,13 @@ const overlay = document.getElementById('overlay');
 const overlayTitle = document.getElementById('overlay-title');
 const overlayScore = document.getElementById('overlay-score');
 const restartBtn = document.getElementById('restart-btn');
+const pauseMenu = document.getElementById('pause-menu');
+const resumeBtn = document.getElementById('resume-btn');
+const controlsBtn = document.getElementById('controls-btn');
+const controlsList = document.getElementById('controls-list');
+
+// teclas pulsadas durante la partida; solo estas admiten auto-repetición
+const playKeys = new Set();
 
 let gridColor = '#22222e';
 let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId;
@@ -230,6 +237,7 @@ function endGame() {
   draw();
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
+  pauseMenu.classList.add('hidden');
   overlay.classList.remove('hidden');
 }
 
@@ -237,14 +245,26 @@ function togglePause() {
   if (gameOver) return;
   paused = !paused;
   if (!paused) {
+    // las teclas mantenidas desde el menú quedan ignoradas hasta soltarlas
+    playKeys.clear();
+    document.activeElement.blur(); // Space no debe reactivar un botón del menú
+    overlay.classList.add('hidden');
+    pauseMenu.classList.add('hidden');
     lastTime = performance.now();
     loop(lastTime);
   } else {
     cancelAnimationFrame(animId);
     overlayTitle.textContent = 'PAUSA';
     overlayScore.textContent = '';
+    setControlsVisible(false);
+    pauseMenu.classList.remove('hidden');
     overlay.classList.remove('hidden');
   }
+}
+
+function setControlsVisible(visible) {
+  controlsList.classList.toggle('hidden', !visible);
+  controlsBtn.setAttribute('aria-expanded', visible);
 }
 
 function loop(ts) {
@@ -277,14 +297,22 @@ function init() {
   next = randomPiece();
   spawn();
   updateHUD();
+  playKeys.clear();
+  document.activeElement.blur();
   overlay.classList.add('hidden');
+  pauseMenu.classList.add('hidden');
   cancelAnimationFrame(animId);
   animId = requestAnimationFrame(loop);
 }
 
 document.addEventListener('keydown', e => {
-  if (e.code === 'KeyP') { togglePause(); return; }
+  if (e.code === 'KeyP' || e.code === 'Escape') {
+    if (!e.repeat) togglePause();
+    return;
+  }
   if (paused || gameOver) return;
+  if (!e.repeat) playKeys.add(e.code);
+  else if (!playKeys.has(e.code)) { e.preventDefault(); return; }
   switch (e.code) {
     case 'ArrowLeft':
       if (!collide(current.shape, current.x - 1, current.y)) current.x--;
@@ -308,6 +336,10 @@ document.addEventListener('keydown', e => {
 });
 
 restartBtn.addEventListener('click', init);
+resumeBtn.addEventListener('click', togglePause);
+controlsBtn.addEventListener('click', () => {
+  setControlsVisible(controlsList.classList.contains('hidden'));
+});
 
 const themeSwitch = document.getElementById('theme-switch');
 

@@ -78,13 +78,13 @@ Después abre `http://localhost:8000` en el navegador.
 
 ## Controles
 
-| Tecla     | Acción                            |
-| --------- | --------------------------------- |
-| `←` / `→` | Mover la pieza horizontalmente    |
-| `↑` o `X` | Rotar la pieza en sentido horario |
-| `↓`       | Soft drop (bajar más rápido)      |
-| `Espacio` | Hard drop (caída instantánea)     |
-| `P`       | Pausar / reanudar                 |
+| Tecla       | Acción                            |
+| ----------- | --------------------------------- |
+| `←` / `→`   | Mover la pieza horizontalmente    |
+| `↑` o `X`   | Rotar la pieza en sentido horario |
+| `↓`         | Soft drop (bajar más rápido)      |
+| `Espacio`   | Hard drop (caída instantánea)     |
+| `P` o `Esc` | Pausar / reanudar (menú de pausa) |
 
 ---
 
