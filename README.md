@@ -158,6 +158,7 @@ Cuando una pieza recién generada ya colisiona al aparecer (`spawn`), se dispara
 03-tetris/
 ├── index.html      # Estructura del DOM y canvas
 ├── style.css       # Estilos del juego (tema oscuro por defecto y variante clara)
+├── skins.js        # Paletas y pintado de bloques de cada skin
 ├── game.js         # Toda la lógica del Tetris (~300 líneas)
 └── README.md
 ```
@@ -173,11 +174,22 @@ Algunos parámetros fáciles de tunear en `game.js`:
 | `COLS`         | Columnas del tablero                     | `10`                  |
 | `ROWS`         | Filas del tablero                        | `20`                  |
 | `BLOCK`        | Tamaño en píxeles de cada celda          | `30`                  |
-| `COLORS`       | Paleta de colores por tipo de pieza      | 8 colores             |
+| `SKINS`        | Paleta y pintado de bloques (`skins.js`) | 4 skins               |
 | `LINE_SCORES`  | Puntos por 1, 2, 3 o 4 líneas eliminadas | `[0,100,300,500,800]` |
 | `dropInterval` | Velocidad inicial de caída en ms         | `1000`                |
 
 > Si cambias `COLS`, `ROWS` o `BLOCK`, recuerda ajustar también `width` y `height` del `<canvas id="board">` en `index.html` para que coincida (`COLS × BLOCK` × `ROWS × BLOCK`).
+
+### Skins
+
+El selector "Skin" (arriba a la derecha) cambia la apariencia sin recargar y la elección se guarda en `localStorage`:
+
+- **Retro** (predeterminado): bloques cuadrados de colores planos.
+- **Neon**: fondo negro y brillo (`shadowBlur`), tanto en modo claro como oscuro.
+- **Pastel**: colores suaves y bordes redondeados.
+- **Pixel art**: textura de píxeles sobre cada bloque.
+
+Retro, Pastel y Pixel art respetan el switch de modo claro / oscuro. Para añadir una skin: agrega una entrada con `colors` (9 posiciones, la 0 es `null`) y `paint` en `SKINS`, una `<option>` en `#skin-select`, su nombre en el script del `<head>` de `index.html` y, si quieres, sus variables `:root[data-skin="…"]` en `style.css`.
 
 ---
 

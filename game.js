@@ -4,18 +4,6 @@ const COLS = 10;
 const ROWS = 20;
 const BLOCK = 30;
 
-const COLORS = [
-  null,
-  '#4dd0e1', // I - cyan
-  '#ffd54f', // O - yellow
-  '#ba68c8', // T - purple
-  '#81c784', // S - green
-  '#e57373', // Z - red
-  '#90caf9', // J - pale blue
-  '#ffb74d', // L - orange
-  '#9e9e9e', // tuerca - gray
-];
-
 const PIECES = [
   null,
   [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]], // I
@@ -43,6 +31,7 @@ const overlayScore = document.getElementById('overlay-score');
 const restartBtn = document.getElementById('restart-btn');
 
 let gridColor = '#22222e';
+let skin = SKINS.retro;
 let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId;
 
 function createBoard() {
@@ -161,13 +150,8 @@ function updateHUD() {
 
 function drawBlock(context, x, y, colorIndex, size, alpha) {
   if (!colorIndex) return;
-  const color = COLORS[colorIndex];
   context.globalAlpha = alpha ?? 1;
-  context.fillStyle = color;
-  context.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
-  // highlight
-  context.fillStyle = 'rgba(255,255,255,0.12)';
-  context.fillRect(x * size + 1, y * size + 1, size - 2, 4);
+  skin.paint(context, x * size, y * size, size, skin.colors[colorIndex]);
   context.globalAlpha = 1;
 }
 
@@ -330,5 +314,36 @@ themeSwitch.addEventListener('change', () => {
 let savedTheme = 'dark';
 try { savedTheme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch (e) {}
 applyTheme(savedTheme);
+
+const skinSelect = document.getElementById('skin-select');
+
+function applySkin(name) {
+  const id = Object.hasOwn(SKINS, name) ? name : 'retro';
+  skin = SKINS[id];
+  skinSelect.value = id;
+  document.documentElement.dataset.skin = id;
+  // relee --grid-color y repinta el tablero
+  applyTheme(themeSwitch.checked ? 'light' : 'dark');
+  if (next) drawNext();
+}
+
+skinSelect.addEventListener('change', () => {
+  try { localStorage.setItem('skin', skinSelect.value); } catch (e) {}
+  applySkin(skinSelect.value);
+  skinSelect.blur(); // evita que las teclas del juego actúen sobre el selector
+});
+
+// P y Escape sacan el foco y llegan al juego; el resto de teclas se quedan en el
+// selector, para no mover ni soltar la pieza
+skinSelect.addEventListener('keydown', e => {
+  if (e.code === 'KeyP' || e.code === 'Escape') {
+    e.preventDefault(); // sin búsqueda por letra ("P" elegiría Pastel)
+    skinSelect.blur();
+  } else {
+    e.stopPropagation();
+  }
+});
+
+applySkin(document.documentElement.dataset.skin);
 
 init();

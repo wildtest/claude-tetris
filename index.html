@@ -6,6 +6,10 @@
   <title>Tetris</title>
   <script>
     try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+    try {
+      const saved = localStorage.getItem('skin');
+      document.documentElement.dataset.skin = ['neon', 'pastel', 'pixel'].includes(saved) ? saved : 'retro';
+    } catch (e) {}
   </script>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -14,6 +18,16 @@
     <input type="checkbox" id="theme-switch" role="switch" />
     <span class="track"></span>
     <span>Modo claro</span>
+  </label>
+
+  <label class="skin-picker">
+    <span>Skin</span>
+    <select id="skin-select">
+      <option value="retro">Retro</option>
+      <option value="neon">Neon</option>
+      <option value="pastel">Pastel</option>
+      <option value="pixel">Pixel art</option>
+    </select>
   </label>
 
   <h1 class="title" aria-label="Tetris">
@@ -65,6 +79,7 @@
     </div>
   </div>
 
+  <script src="skins.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
